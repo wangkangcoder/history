@@ -1,0 +1,212 @@
+[
+  {
+    "name": "水口山铅锌矿局",
+    "input_url": "https://aka.doubaocdn.com/s/ARS61wTIEL",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "800x533",
+    "gray_ratio": 0.245,
+    "edge_density": 0.143,
+    "flags": [
+      "byteimg_hosted_no_origin_proof"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "锡矿山锑矿",
+    "input_url": "https://aka.doubaocdn.com/s/2tfd1wTIds",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "518x345",
+    "gray_ratio": 0.075,
+    "edge_density": 0.245,
+    "flags": [
+      "byteimg_hosted_no_origin_proof"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "湘潭锰矿",
+    "input_url": "https://aka.doubaocdn.com/s/1Ipl1wTIS0",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "600x400",
+    "gray_ratio": 0.581,
+    "edge_density": 0.182,
+    "flags": [
+      "byteimg_hosted_no_origin_proof"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "瑶岗仙钨矿",
+    "input_url": "https://aka.doubaocdn.com/s/3lc61wTIS0",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "658x483",
+    "gray_ratio": 0.536,
+    "edge_density": 0.157,
+    "flags": [
+      "byteimg_hosted_no_origin_proof"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "湘永煤矿",
+    "input_url": "https://aka.doubaocdn.com/s/fpfR1wTIS0",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "640x426",
+    "gray_ratio": 1.0,
+    "edge_density": 0.049,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "湖南第一纱厂",
+    "input_url": "https://aka.doubaocdn.com/s/XRH51wTISG",
+    "accessible": true,
+    "content_type": "image/png",
+    "size": "689x748",
+    "gray_ratio": 1.0,
+    "edge_density": 0.321,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "裕湘纱厂",
+    "input_url": "https://aka.doubaocdn.com/s/sg1Y1wTISG",
+    "accessible": true,
+    "content_type": "image/png",
+    "size": "791x491",
+    "gray_ratio": 1.0,
+    "edge_density": 0.18,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "醴陵瓷业公司",
+    "input_url": "https://aka.doubaocdn.com/s/PToD1wTIds",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "518x345",
+    "gray_ratio": 0.294,
+    "edge_density": 0.157,
+    "flags": [
+      "byteimg_hosted_no_origin_proof"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "株洲机车修理厂",
+    "input_url": "https://aka.doubaocdn.com/s/KL9h1wTIEy",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "600x525",
+    "gray_ratio": 0.971,
+    "edge_density": 0.159,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "善记和丰火柴公司",
+    "input_url": "https://aka.doubaocdn.com/s/68Ce1wTISG",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "700x1276",
+    "gray_ratio": 1.0,
+    "edge_density": 0.277,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "湖南银行",
+    "input_url": "https://aka.doubaocdn.com/s/HqBV1wTIEa",
+    "accessible": true,
+    "content_type": "image/png",
+    "size": "604x78",
+    "gray_ratio": 0.999,
+    "edge_density": 0.094,
+    "flags": [
+      "extreme_aspect_ratio"
+    ],
+    "conclusion": "",
+    "reason": "不符合历史/企业实景照片使用标准（extreme_aspect_ratio）"
+  },
+  {
+    "name": "安化茶业公司",
+    "input_url": "https://aka.doubaocdn.com/s/kzIU1wTIEy",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "275x400",
+    "gray_ratio": 1.0,
+    "edge_density": 0.135,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "衡阳兵工厂(汉阳兵工厂)",
+    "input_url": "https://aka.doubaocdn.com/s/Vhmj1wTIEa",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "199x123",
+    "gray_ratio": 1.0,
+    "edge_density": 0.373,
+    "flags": [
+      "resolution_too_small"
+    ],
+    "conclusion": "",
+    "reason": "不符合历史/企业实景照片使用标准（resolution_too_small）"
+  },
+  {
+    "name": "华昌炼锑公司",
+    "input_url": "https://aka.doubaocdn.com/s/Wf4d1wTIds",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "786x1055",
+    "gray_ratio": 1.0,
+    "edge_density": 0.153,
+    "flags": [
+      "grayscale_scan_like"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  },
+  {
+    "name": "华昌烟厂",
+    "input_url": "https://aka.doubaocdn.com/s/efZY1wTIds",
+    "accessible": true,
+    "content_type": "image/jpeg",
+    "size": "660x492",
+    "gray_ratio": 0.468,
+    "edge_density": 0.146,
+    "flags": [
+      "byteimg_hosted_no_origin_proof"
+    ],
+    "conclusion": "待人工复核",
+    "reason": "可访问；未发现AI/现代伪造的明确证据，但无法仅凭URL与自动检测确认为该企业真实历史老照片"
+  }
+]

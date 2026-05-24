@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>湖南近代工商业发展与改造 · 数字孪生沙盘</title>
+
+<!-- Tailwind CSS 3 CDN -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        parchment: '#F5F0E8',
+        'parchment-light': '#FAF6F0',
+        'ink-dark': '#3E2723',
+        'ink': '#5D4037',
+        'ink-light': '#8D6E63',
+        'gold-aged': '#C4A882',
+        'accent': '#A0522D',
+      }
+    }
+  }
+}
+</script>
+
+<!-- ECharts 5.4.3 CDN -->
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+
+<!-- 本地样式 -->
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/ai-agent.css">
+</head>
+<body>
+
+<!-- ========== 顶部导航栏 ========== -->
+<header class="nav-bar flex items-center justify-between px-4 md:px-6" style="height:60px;">
+  <div class="flex items-center gap-3">
+    <button class="hamburger" onclick="toggleMobileMenu()" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+    <h1 class="text-base md:text-lg font-bold tracking-widest" style="color:#FFF; letter-spacing:3px;">
+      湖南近代工商业发展与改造
+    </h1>
+    <span class="seal hidden md:inline-block" style="font-size:10px; padding:3px 6px;">数字孪生</span>
+  </div>
+
+  <nav class="nav-links flex items-center gap-1">
+    <button class="nav-btn active" data-page="home" onclick="navigateTo('home')">首 页</button>
+    <button class="nav-btn" data-page="enterprise" onclick="navigateTo('enterprise')">企业图谱</button>
+    <button class="nav-btn" data-page="dashboard" onclick="navigateTo('dashboard')">发展专题</button>
+
+    <button class="nav-btn" data-page="transformation" onclick="navigateTo('transformation')">改造专题</button>
+    <button class="nav-btn" data-page="figures" onclick="navigateTo('figures')">人物志</button>
+  </nav>
+</header>
+
+<!-- ========== 首页 ========== -->
+<div id="page-home" class="page-content home-layout" style="display:flex; height:calc(100vh - 60px);">
+  <div class="side-panel flex flex-col items-center py-3">
+    <div class="text-xs tracking-wider" style="color:#8D6E63;">时间轴</div>
+    <div style="font-size:28px; font-weight:bold; color:#A0522D; margin:4px 0;" id="current-year-display">1900</div>
+    <div class="text-xs tracking-wider mb-1" style="color:#8D6E63;">年</div>
+    <input type="range" id="year-slider" min="1840" max="1956" value="1900" step="1"
+      oninput="updateYear(parseInt(this.value))"
+      style="width:80px; cursor:pointer; accent-color:#A0522D; margin-bottom:6px;"
+      title="拖动选择年份">
+    <div class="flex gap-1 mb-2">
+      <button onclick="updateYear(Math.max(1840, state.currentYear - 10))" title="-10年"
+        style="font-size:10px; padding:2px 6px; background:#F0E8D8; border:1px solid #C4A882; border-radius:3px; cursor:pointer; color:#5D4037;">◀◀</button>
+      <button onclick="updateYear(Math.max(1840, state.currentYear - 1))" title="-1年"
+        style="font-size:10px; padding:2px 6px; background:#F0E8D8; border:1px solid #C4A882; border-radius:3px; cursor:pointer; color:#5D4037;">◀</button>
+      <button onclick="updateYear(Math.min(1956, state.currentYear + 1))" title="+1年"
+        style="font-size:10px; padding:2px 6px; background:#F0E8D8; border:1px solid #C4A882; border-radius:3px; cursor:pointer; color:#5D4037;">▶</button>
+      <button onclick="updateYear(Math.min(1956, state.currentYear + 10))" title="+10年"
+        style="font-size:10px; padding:2px 6px; background:#F0E8D8; border:1px solid #C4A882; border-radius:3px; cursor:pointer; color:#5D4037;">▶▶</button>
+    </div>
+    <div class="vertical-timeline" style="flex:1; position:relative; width:40px;">
+      <div class="timeline-track" id="timeline-track"></div>
+    </div>
+  </div>
+
+  <div class="flex-1 flex flex-col">
+    <div class="year-info-bar flex items-center justify-between" id="year-info-bar">
+      <div class="flex items-center gap-2">
+        <span style="font-size:20px; font-weight:bold; color:#A0522D;" id="year-display-bar">1900</span>
+        <span id="year-context-text">湖南近代工商业萌芽阶段</span>
+      </div>
+      <div class="flex gap-2 md:gap-3" id="year-stats">
+        <div class="stat-card"><div class="stat-value" id="stat-enterprise-count">0</div><div class="stat-label">活跃企业</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-industry-count">0</div><div class="stat-label">涉及行业</div></div>
+        <div class="stat-card"><div class="stat-value" id="stat-city-count">0</div><div class="stat-label">分布城市</div></div>
+      </div>
+    </div>
+    <div class="flex-1 relative" id="map-container">
+      <div id="hunan-map" style="width:100%; height:100%;"></div>
+      <div class="year-watermark" id="year-watermark">1900</div>
+      <div class="chart-loading">
+        <div class="loading-spinner"></div>
+        <div class="loading-text">加载地图中...</div>
+      </div>
+      <div style="position:absolute; bottom:12px; left:12px; background:rgba(250,246,240,0.95); padding:10px 14px; border-radius:8px; border:1px solid #C4A882; box-shadow:0 2px 8px rgba(0,0,0,0.08);">
+        <div style="font-size:10px; color:#8D6E63; margin-bottom:6px;">行业筛选（点击过滤）</div>
+        <div class="flex flex-wrap gap-2" id="industry-chips"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ========== 企业图谱页 ========== -->
+<div id="page-enterprise" class="page-content hidden" style="height:calc(100vh - 60px); padding:16px; overflow-y:auto; position:relative;">
+  <div id="enterprise-graph" style="width:100%; height:55vh; min-height:400px; position:relative;">
+    <div class="chart-loading">
+      <div class="loading-spinner"></div>
+      <div class="loading-text">加载图谱中...</div>
+    </div>
+  </div>
+  <div style="margin-top:16px;">
+    <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px; padding:8px 14px; background:#A0522D10; border-left:3px solid #A0522D; border-radius:0 6px 6px 0;">
+      <span style="font-size:16px; color:#A0522D; font-weight:bold;">📋 收录企业名录</span>
+      <span style="font-size:11px; color:#8D6E63;" id="enterprise-count-label">47家</span>
+      <div style="flex:1;"></div>
+      <select id="enterprise-filter-industry" onchange="renderEnterpriseCards()" style="font-size:12px; padding:3px 8px; border:1px solid #C4A882; border-radius:4px; background:#FAF6F0; color:#5D4037;">
+        <option value="">全部行业</option>
+      </select>
+    </div>
+    <div class="enterprise-cards-grid" id="enterprise-cards-grid"></div>
+  </div>
+</div>
+<div class="enterprise-detail-overlay" id="enterprise-detail-overlay" onclick="closeEnterprisePanel()"></div>
+<div class="enterprise-detail-panel" id="enterprise-detail-panel">
+  <div class="enterprise-panel-close" onclick="closeEnterprisePanel()">✕</div>
+  <div id="enterprise-panel-content"></div>
+</div>
+
+<!-- ========== 数据看板 ========== -->
+<div id="page-dashboard" class="page-content hidden" style="height:calc(100vh - 60px); padding:20px; overflow-y:auto;">
+  <h2 class="text-2xl font-bold mb-4" style="color:#5D4037; border-bottom:2px solid #C4A882; padding-bottom:8px;">
+    数据统计可视化看板
+    <span style="font-size:14px; color:#8D6E63; font-weight:normal; margin-left:12px;">— 多维度 · 对比 · 结论</span>
+  </h2>
+
+  <!-- 概览卡片 -->
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-5" id="dashboard-overview"></div>
+
+  <!-- 第一行：行业分布 + 城市分布 -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+    <div style="height:320px; background:#FAF6F0; border-radius:8px; border:1px solid #C4A882; position:relative;" id="dashboard-industry-chart"></div>
+    <div style="height:320px; background:#FAF6F0; border-radius:8px; border:1px solid #C4A882; position:relative;" id="dashboard-city-chart"></div>
+  </div>
+
+  <!-- 第二行：年代统计 + 全国对比 -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 mb-5">
+    <div style="height:320px; background:#FAF6F0; border-radius:8px; border:1px solid #C4A882; position:relative;" id="dashboard-era-chart"></div>
+    <div style="height:320px; background:#FAF6F0; border-radius:8px; border:1px solid #C4A882; position:relative;" id="dashboard-national-chart"></div>
+  </div>
+
+  <!-- 改造完成率对比 -->
+  <div style="height:280px; background:#FAF6F0; border-radius:8px; border:1px solid #C4A882; margin-bottom:20px; position:relative;" id="dashboard-transform-compare"></div>
+
+  <!-- 自动生成学术结论 -->
+  <div style="background:#FAF6F0; border:1px solid #C4A882; border-radius:8px; padding:20px; margin-bottom:20px;" id="dashboard-conclusions">
+    <h3 class="text-lg font-bold mb-3" style="color:#5D4037;">📊 数据结论</h3>
+    <div id="conclusions-content"></div>
+  </div>
+
+  <!-- 数据来源说明 -->
+  <div style="background:#FFF8F0; border:1px solid #E8DCC8; border-radius:8px; padding:16px 20px; margin-bottom:20px;" id="dashboard-sources">
+    <h3 class="text-base font-bold mb-2" style="color:#5D4037;">📖 外部数据来源</h3>
+    <div id="sources-content" style="font-size:11px; color:#8D6E63; line-height:1.8;"></div>
+  </div>
+</div>
+
+<!-- ========== 改造专题馆 ========== -->
+<div id="page-transformation" class="page-content hidden" style="height:calc(100vh - 60px); padding:20px; overflow-y:auto;">
+  <h2 class="text-2xl font-bold mb-5" style="color:#5D4037; border-bottom:2px solid #C4A882; padding-bottom:8px;">
+    改造专题馆
+    <span style="font-size:14px; color:#8D6E63; font-weight:normal; margin-left:12px;">— 1950-1956 湖南社会主义工商业改造</span>
+  </h2>
+  <div class="grid grid-cols-2 md:grid-cols-4 gap-3 mb-6" id="transformation-overview"></div>
+  <div style="height:220px; margin-bottom:24px; background:#FAF6F0; border-radius:8px; border:1px solid #C4A882; position:relative;" id="transformation-progress-chart"></div>
+  <h3 class="text-lg font-bold mb-3 mt-6" style="color:#5D4037; padding-bottom:6px; border-bottom:1px solid #C4A882;">经典企业改造前后对比</h3>
+  <div style="overflow-x:auto;">
+    <table class="w-full" style="border-collapse:collapse; font-size:13px;" id="transformation-table"></table>
+  </div>
+  <h3 class="text-lg font-bold mb-3 mt-8" style="color:#5D4037; padding-bottom:6px; border-bottom:1px solid #C4A882;">改造政策落地流程（1949-1956）</h3>
+  <div class="policy-flow" id="policy-flow"></div>
+  <h3 class="text-lg font-bold mb-3 mt-8" style="color:#5D4037; padding-bottom:6px; border-bottom:1px solid #C4A882;">各行业改造数据统计</h3>
+  <div style="height:300px; position:relative;" id="transformation-industry-chart"></div>
+</div>
+
+<!-- ========== 人物志页 ========== -->
+<div id="page-figures" class="page-content hidden" style="height:calc(100vh - 60px); padding:20px; overflow-y:auto;">
+  <h2 class="text-2xl font-bold mb-5" style="color:#5D4037; border-bottom:2px solid #C4A882; padding-bottom:8px;">
+    历史人物志
+    <span style="font-size:14px; color:#8D6E63; font-weight:normal; margin-left:12px;">— 推动湖南近代工商业发展的关键人物</span>
+  </h2>
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 figure-grid" id="figures-grid"></div>
+</div>
+
+<!-- ========== 企业详情弹窗 ========== -->
+<div id="enterprise-modal" class="modal-overlay hidden" onclick="closeModal(event)">
+  <div class="modal-panel" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">&times;</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script src="js/data.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/app.js"></script>
+<script src="js/ai-agent.js"></script>
+
+</body>
+</html>
